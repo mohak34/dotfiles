@@ -1,5 +1,8 @@
-# Bun global binaries for Hyprland/uwsm session
-case ":$PATH:" in
-  *":$HOME/.cache/.bun/bin:"*) ;;
-  *) export PATH="$HOME/.cache/.bun/bin:$PATH" ;;
-esac
+# mise runtimes and Bun global binaries for the Hyprland/uwsm session.
+for tool_bin in "$HOME/.cache/.bun/bin" "$HOME/.local/share/mise/shims"; do
+  case ":$PATH:" in
+    *":$tool_bin:"*) ;;
+    *) export PATH="$tool_bin:$PATH" ;;
+  esac
+done
+unset tool_bin

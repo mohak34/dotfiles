@@ -1,11 +1,4 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": false,
-  "providers": {
-    "opencode": {
-      "body": {
-        "user": "strix"
-      }
-    }
-  }
+  "autoupdate": false
 }
