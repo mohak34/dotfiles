@@ -4,16 +4,17 @@ Personal omarchy config, stowed into the home directory. This is my real working
 
 ## Structure
 
-- Each top-level dir is a stow package mapping into `~/.config/` (e.g. `hypr/.config/hypr/` -> `~/.config/hypr/`).
-- `nvim/` is a git submodule (own repo, `mohak34/nvim`). Never edit its contents in this repo; work happens in that repo.
-- `scripts/` is the machine-setup chain. `wallpapers/` and `scripts/` are not stowed (excluded in `stow-dotfiles.sh`).
-- `stow-dotfiles.sh` also runs `git submodule update --init --recursive` first. Submodules are part of the deploy.
+- User packages mirror paths under home. `restore-configs.sh` copies them and backs up existing destination files.
+- `nvim/` remains recorded as a git submodule, but deploy uses a standalone `~/.config/nvim` clone of `mohak34/nvim`. Do not initialize or stow the submodule.
+- `scripts/` is the machine-setup chain. `system/` holds privileged fixes and the saved disabled Neovim plugin; it is not stowed.
+- `agents/` stores skills, `codex/` stores global rules and skill links, and `workspace-layouts/` stores saved per-workspace choices.
 
 ## How a new machine gets set up
 
 1. Clone this repo to `~/dotfiles`.
 2. Run `./scripts/setup-apps.sh`.
-3. It chains: `apps-remove.sh` -> `apps-repo.sh` -> `apps-aur.sh` -> `stow-dotfiles.sh` -> `cursor-gtk.sh`.
+3. It chains: `apps-remove.sh` -> `apps-repo.sh` -> `apps-aur.sh` -> `restore-configs.sh` -> `cursor-gtk.sh` -> `cursor-env.sh`. A failed step stops the chain.
+4. Restore the privileged ATK rule and ASUS preferences separately. See README.md.
 
 Each script asks with `gum confirm` before doing anything. Never change that: this is a machine-safety gate.
 
