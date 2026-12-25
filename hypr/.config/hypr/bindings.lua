@@ -7,6 +7,9 @@
 -- Close the focused window (alternative to SUPER+W).
 o.bind("SUPER + Q", "Close window", hl.dsp.window.close())
 
+o.rebind("SUPER + CTRL + F", "Full screen with app controls",
+  hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle", layout_aware = false }))
+
 -- Apps launcher (alternative to SUPER+ALT+SPACE).
 o.bind("SUPER + A", "Apps menu", "omarchy-menu toggle apps")
 
