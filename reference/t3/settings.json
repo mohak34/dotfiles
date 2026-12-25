@@ -1,0 +1,87 @@
+{
+  "defaultModelSelection": {
+    "instanceId": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "options": [
+      {
+        "id": "variant",
+        "value": "high"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "defaultTheme": "omarchy",
+  "favorites": [
+    {
+      "provider": "opencode",
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-6"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "projectSettingsFolded": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "sidebarAutoSettleAfterDays": null,
+  "compactIdleThreads": true,
+  "idleCompaction": "beforeCacheExpires",
+  "snoozeLimitedThreads": true,
+  "autoResumeLimitedThreads": true,
+  "snoozePresets": [
+    {
+      "kind": "after",
+      "minutes": 60
+    },
+    {
+      "kind": "after",
+      "minutes": 180
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "monday",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "18:00"
+    },
+    {
+      "kind": "at",
+      "day": "monday",
+      "time": "18:00"
+    },
+    {
+      "kind": "after",
+      "minutes": 720
+    }
+  ],
+  "threadGroupsEnabled": true,
+  "backgroundCompactionEnabled": true
+}

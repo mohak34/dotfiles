@@ -4,10 +4,8 @@
 # omarchy:requires-sudo=true
 
 AUR_INSTALL=(
-  zen-browser-bin
   bibata-cursor-theme-bin
-  vesktop-bin
-  helium-browser-bin
+  ttf-geist-variable
 )
 
 if gum confirm "Install AUR packages (${AUR_INSTALL[*]})?"; then

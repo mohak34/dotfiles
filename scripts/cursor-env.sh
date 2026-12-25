@@ -8,16 +8,11 @@
 # systemd user manager and D-Bus activation environment so new launches get
 # them without a re-login. Idempotent, safe to rerun.
 
-DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-
-if [[ ! -e "$HOME/.config/environment.d/10-cursor.conf" ]]; then
-  stow -d "$DOTFILES_DIR" environment
-fi
+[[ -f "$HOME/.config/environment.d/10-cursor.conf" ]] || exit 0
+gum confirm "Import the cursor settings into the current session?" || exit 0
 
 # Load vars from environment.d into current shell so import works even after reboot-edit
-if [[ -f "$HOME/.config/environment.d/10-cursor.conf" ]]; then
-  set -a; source "$HOME/.config/environment.d/10-cursor.conf"; set +a
-fi
+set -a; source "$HOME/.config/environment.d/10-cursor.conf"; set +a
 
 systemctl --user import-environment XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE
 dbus-update-activation-environment --systemd XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE 2>/dev/null

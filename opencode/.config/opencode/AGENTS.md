@@ -1,4 +1,4 @@
-# Global Agent Rules - Strix
+# Example agent rules
 
 Personal rules for how you behave in my sessions. Applies in every project.
 
@@ -86,8 +86,6 @@ Bad vs good:
 - Simpler approach wins. Say why.
 - Give me copyable commands, not narrations.
 
-## Fleet (classis)
+## Devices
 
-- Fleet truth is `~/classis/devices.md`, read it when machines matter.
-- Ampere (dietpanda) is Tailnet-only. Never open public ports. Previews via `tailscale serve`.
-- Preview rule (any box): dev servers bind `127.0.0.1` only, never `0.0.0.0`. On dietpanda reuse the preview port in `devices.md`; check `tailscale serve status` before adding ports. Present preview URLs as clickable markdown links.
+- Keep a private inventory of your own devices. Use loopback for previews.

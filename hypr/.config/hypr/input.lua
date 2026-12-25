@@ -16,11 +16,8 @@ hl.config({
   },
 })
 
--- Touchpad-only pointer speed (mouse unaffected).
-hl.device({
-  name = "asue120a:00-04f3:319b-touchpad",
-  sensitivity = 1,
-})
+-- Replace the example with the local name from `hyprctl devices`.
+-- hl.device({ name = "example-touchpad", sensitivity = 1 })
 
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input

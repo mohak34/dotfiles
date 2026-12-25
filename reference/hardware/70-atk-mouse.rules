@@ -1,0 +1,5 @@
+# ATK / VXE mice and receivers; 3554 is the firmware update (bootloader) mode
+ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", TAG+="uaccess"
+ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", TAG+="uaccess"
+ACTION!="remove", SUBSYSTEM=="usb", ATTRS{idVendor}=="373b", TAG+="uaccess"
+ACTION!="remove", SUBSYSTEM=="usb", ATTRS{idVendor}=="3554", TAG+="uaccess"

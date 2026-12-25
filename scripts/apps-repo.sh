@@ -5,8 +5,18 @@
 
 REPO_INSTALL=(
   stow
-  qbittorrent
-  easyeffects
+  omarchy-zsh
+  ghostty
+  tmux
+  starship
+  github-cli
+  fzf
+  zoxide
+  lazygit
+  ripgrep
+  jq
+  ttf-jetbrains-mono-nerd-basic
+  zen-browser-bin
 )
 
 if gum confirm "Install repo packages (${REPO_INSTALL[*]})?"; then

@@ -1,55 +1,25 @@
-# dotfiles
+# Omarchy + T3 Code
 
-Personal Omarchy configs, skills, workspace layouts, and hardware fixes. Restore copies files and backs up existing destinations. Neovim is a separate clone.
+Laptop snapshot, 2026-12-25. Start with [the setup guide](RESTORE.md). It covers the desktop, shell, editor, plugins, package history, T3 and agent settings. The [reference files](reference/) are for comparison and selective import. They are excluded from both restore and Stow.
 
-## Setup on a new machine
+## Inspect first
 
 ```bash
-git clone git@github.com:mohak34/dotfiles.git ~/dotfiles
+git clone --single-branch --branch setup/omarchy-t3-2026-12 https://github.com/mohak34/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-./scripts/setup-apps.sh
+./scripts/restore-configs.sh --dry-run
 ```
 
-Review each confirmation. The script lists removals first, installs apps, restores user files, and applies the cursor settings. A failed step stops the chain.
+Use a new directory if `~/dotfiles` exists. Compare the listed paths before writing anything. On an existing install, merge individual changes. The restore replaces whole files including shell startup files and Hyprland configuration. Back up any local settings separately and retain a working terminal.
 
-To restore only configs and skills:
+## Optional desktop restore
 
 ```bash
-./scripts/restore-configs.sh --dry-run
 ./scripts/restore-configs.sh
 ```
 
-Existing files go to `~/.config-backups/`. Omarchy files absent from this repo remain in place. Log out and back in after restoring.
+Existing files go to `~/.config-backups/dotfiles-<timestamp>-<pid>/`. Linked destinations are skipped. Review `hyprctl configerrors`, then log out and back in. For rollback, copy the affected files from that backup to their original relative paths and review newly created files separately.
 
-Restore the ATK receiver rule separately:
+`scripts/setup-apps.sh` is an alternative interactive chain for a fresh Omarchy install. Its first step can remove **all local Omarchy web apps**, including custom ones, and five packages. Decline that step to keep them. The remaining prompts cover a small app set, the desktop restore, GTK cursor, Geist fonts and cursor environment.
 
-```bash
-./scripts/restore-system-fixes.sh
-```
-
-This requires sudo and matches receiver `373b:10c9`. It gives the active desktop user access through udev's `uaccess` tag.
-
-Restore your ASUS battery and keyboard preferences:
-
-```bash
-./scripts/asus-preset.sh
-```
-
-Install the runtimes recorded in the mise config:
-
-```bash
-mise install
-```
-
-Clone Neovim directly, without initializing the dotfiles submodule:
-
-```bash
-git clone git@github.com:mohak34/nvim.git ~/.config/nvim
-cp ~/dotfiles/system/nvim/supermaven.lua ~/.config/nvim/lua/custom/plugins/supermaven.lua
-```
-
-The second command restores the disabled Supermaven plugin. Do not clone over an existing Neovim directory.
-
-`stow-dotfiles.sh` remains optional for homes without conflicting files. It skips Neovim and privileged system fixes.
-
-See [RESTORE.md](RESTORE.md) for the saved fixes and skill sources. Push your local commits when you want GitHub to contain these backups.
+Configure mise, T3, editor, agent rules, Omarchy widgets and hardware separately using the guide. Existing credentials, permissions, hardware profiles and accounts belong to the destination owner.

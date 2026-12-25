@@ -7,6 +7,7 @@
 # which is machine-local state — hence a script. Idempotent, safe to rerun.
 
 command -v gsettings >/dev/null 2>&1 || { echo "gsettings not found — skipping GTK cursor."; exit 0; }
+gum confirm "Set the GTK cursor to Bibata Modern Ice at 24 px?" || exit 0
 
 gsettings set org.gnome.desktop.interface cursor-theme "Bibata-Modern-Ice"
 gsettings set org.gnome.desktop.interface cursor-size 24

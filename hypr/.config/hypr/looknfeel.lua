@@ -67,3 +67,11 @@ hl.config({
     focus_fit_method = 1,
   },
 })
+
+-- Keep Helium from pulling focus when the Claude extension drives a tab.
+o.window("^helium$", { focus_on_activate = false })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.

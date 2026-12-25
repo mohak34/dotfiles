@@ -1,0 +1,16 @@
+{
+  "theme": "dark",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Edit(//**/.env)",
+      "Edit(//**/.env.*)"
+    ]
+  },
+  "autoCompactWindow": 200000
+}

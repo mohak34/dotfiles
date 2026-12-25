@@ -1,4 +1,4 @@
-# Dotfiles - Strix
+# Omarchy dotfiles
 
 Personal omarchy config, stowed into the home directory. This is my real working setup, not a distribution. Keep it truthful to the live machine.
 
@@ -7,14 +7,14 @@ Personal omarchy config, stowed into the home directory. This is my real working
 - User packages mirror paths under home. `restore-configs.sh` copies them and backs up existing destination files.
 - `nvim/` remains recorded as a git submodule, but deploy uses a standalone `~/.config/nvim` clone of `mohak34/nvim`. Do not initialize or stow the submodule.
 - `scripts/` is the machine-setup chain. `system/` holds privileged fixes and the saved disabled Neovim plugin; it is not stowed.
-- `agents/` stores skills, `codex/` stores global rules and skill links, and `workspace-layouts/` stores saved per-workspace choices.
+- `reference/` holds comparison data. `agents/`, `codex/` and `opencode/` contain standalone examples. Review them before importing anything. Keep existing machine rules and skill links intact.
 
 ## How a new machine gets set up
 
-1. Clone this repo to `~/dotfiles`.
-2. Run `./scripts/setup-apps.sh`.
-3. It chains: `apps-remove.sh` -> `apps-repo.sh` -> `apps-aur.sh` -> `restore-configs.sh` -> `cursor-gtk.sh` -> `cursor-env.sh`. A failed step stops the chain.
-4. Restore the privileged ATK rule and ASUS preferences separately. See README.md.
+1. Read README.md and RESTORE.md. Compare the destination with `./scripts/restore-configs.sh --dry-run`.
+2. Merge settings selectively on an existing installation. Ask before replacing startup files, installing or removing packages, or granting access.
+3. Only on a fresh machine with approval, `./scripts/setup-apps.sh` offers cleanup, package installation, desktop restore, GTK cursor and fonts, then session cursor settings.
+4. Keep hardware fixes separate. Check the target device first.
 
 Each script asks with `gum confirm` before doing anything. Never change that: this is a machine-safety gate.
 
@@ -23,7 +23,7 @@ Each script asks with `gum confirm` before doing anything. Never change that: th
 - Every script has an `omarchy:summary=` header comment. Keep it accurate, omarchy surfaces it.
 - Package lists live as arrays at the top of each `apps-*.sh`. Editing a package = editing the array, not the install logic.
 - `apps-remove.sh` removes all web-app launchers via `omarchy-webapp-remove-all` and drops unused packages. It runs first so installs never fight removals.
-- `cursor-gtk.sh` is idempotent and machine-local (gsettings), safe to rerun. It exists because GTK cursor is machine state, not config. Keep that split: config in stow, machine state in scripts.
+- `cursor-gtk.sh` and `fonts-gtk.sh` set machine-local GTK preferences.
 - Use `omarchy pkg add` / `omarchy pkg aur add` / `omarchy pkg drop` for package ops. Never plain pacman.
 
 ## Hyprland rules
@@ -41,15 +41,13 @@ Each script asks with `gum confirm` before doing anything. Never change that: th
 - Commit messages: conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`).
 - Test scripts with `bash -n` before committing.
 
-## Fleet (classis)
+## Local configuration
 
-- Fleet truth is `~/classis/devices.md`, read it when machines matter.
-- Ampere (dietpanda) is Tailnet-only. Never open public ports. Previews via `tailscale serve`.
-- Preview rule (any box): dev servers bind `127.0.0.1` only, never `0.0.0.0`. On dietpanda reuse the preview port in `devices.md`; check `tailscale serve status` before adding ports. Present preview URLs as clickable markdown links.
+- Keep private machine inventories outside the repo. Use loopback for previews.
 
 ## Shared agent rules
 
-Mirrors the global rules in `opencode/.config/opencode/AGENTS.md`. Update both when changing these. I like to build. I focus on building complex things as simple as possible. I find ways to reduce complexity when solving problems. A solution that adds machinery over one that removes it is usually the wrong one. Match that energy: simplify, don't complicate.
+The following preferences apply to maintaining this repository. On a different laptop use the owner's instructions.
 
 ## Tone
 
